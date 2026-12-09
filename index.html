@@ -184,7 +184,7 @@ footer p{margin:0;opacity:.85;font-size:14px}footer b{font-size:18px}
 @media(prefers-reduced-motion:reduce){.tin{animation:none;overflow-x:auto}.tnw p{animation:none;padding:0}}
 /* home */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px;align-items:center}
-.cover{position:relative;aspect-ratio:1/1.35;border-radius:8px 18px 18px 8px;padding:26px 22px;color:#fff;overflow:hidden;
+.cover{position:relative;aspect-ratio:1/1.35;max-height:400px;border-radius:8px 18px 18px 8px;padding:26px 22px;color:#fff;overflow:hidden;
 background:radial-gradient(circle at 80% 10%,rgba(241,220,143,.35),transparent 40%),linear-gradient(160deg,#0e5a25,#0b4d1f 55%,#073615);box-shadow:0 26px 60px rgba(0,0,0,.35),-8px 0 0 var(--gold) inset;display:flex;flex-direction:column;transform:rotate(-2deg);transition:transform .5s}
 .cover:hover{transform:rotate(0) scale(1.02)}
 .cover .emb{position:relative;align-self:center;width:86%;margin-top:14px}
@@ -406,7 +406,7 @@ return `<a class="tk" href="${x.h}"><span class="ti${x.im&&x.im.k!='team'?' sq':
 const html=ord.map(one).join('');return `<section class="tick" aria-label="أبرز محتوى العدد"><div class="tnews"><span>جديد العدد</span><div class="tnw"><p>${VIDEOS.map(v=>'▸ لقاء «'+esc(v.t)+'»').concat(['▸ صفحات أعضاء اللجنة: دورات كل مدرب ولقاءاته','▸ '+NBOOKS+' كتيبًا تفاعليًا بباركود لكل جزء']).join(' &nbsp; ')}</p></div></div><div class="trk"><div class="tin">${html}${html.replace(/class="tk"/g,'class="tk" aria-hidden="true" tabindex="-1"')}</div></div></section>`};
 const V={
 home(){const secs=PAGES.slice(1);
-return `<div class="view"><section class="ban" style="padding:56px 0 70px"><div class="wrap hero"><div>
+return `<div class="view"><section class="ban" style="padding:34px 0 40px"><div class="wrap hero"><div>
 <small>مجلة لجنة التدريب والتطوير المهني · العدد الثاني · العام الدراسي 1447هـ</small>
 <h1>بالتربية نمكّن<br><span style="color:var(--gl)">من التطوير إلى التمكين</span></h1>
 <p>نعمل على بناء بيئة تدريبية متكاملة ترتقي بالمعارف والمهارات، وتحوّل التعلم إلى أثر دائم يدعم جودة التعليم ويصنع تغييرًا مستدامًا.</p>
