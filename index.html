@@ -138,6 +138,28 @@ footer p{margin:0;opacity:.85;font-size:14px}footer b{font-size:18px}
 <div class="qrbox" id="siteqr" title="باركود الموقع"></div></div></footer>
 
 <style>
+/* stats v2 */
+.kxs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.kx{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;overflow:hidden}
+.kx:after{content:"";position:absolute;inset-inline-end:-30px;bottom:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(201,162,39,.2),transparent)}
+.kx .ki{font-size:22px}.kx b{display:block;font-family:var(--fh);font-size:38px;color:var(--g);line-height:1.15}.kx span:last-child{color:var(--mut);font-size:14px}.kx.pend b{color:#c8c2ad}.kx.pend{border-style:dashed}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.chart{margin:18px 0}.chart h3{margin:0 0 14px;font-family:var(--fh);color:var(--g);font-size:20px}.chart h3 small{font-family:Tajawal;font-weight:400;color:var(--mut);font-size:13px}
+.g2 .chart{margin:0}
+.dn{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.dn svg{width:190px;flex:none}.dn.sm svg{width:130px}
+.dn .arc{transition:stroke-dasharray 1s}.dt{font-family:var(--fh);font-size:30px;font-weight:700;fill:var(--g)}.ds{font-size:12px;fill:var(--mut)}
+.dn ul{list-style:none;margin:0;padding:0;flex:1;min-width:180px}.dn li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.dn li i{width:12px;height:12px;border-radius:4px;flex:none}.dn li b{margin-inline-start:auto;color:var(--g)}.dn li small{color:var(--mut);width:40px;text-align:left}
+.gg{text-align:center}.gg svg{width:100%;max-width:300px}.garc{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}.gg small{display:block;color:var(--mut)}
+.soon2{display:grid;place-items:center;text-align:center;border:2px dashed var(--line);border-radius:16px;padding:26px 16px;color:var(--mut)}.soon2 span{font-size:28px}.soon2 b{color:var(--gold);font-family:var(--fh);font-size:18px}
+.pr{display:grid;grid-template-columns:150px 1fr 1fr 44px;gap:10px;align-items:center;margin:8px 0}.tr2{height:14px;background:#efece3;border-radius:999px;overflow:hidden}.tr2 i{display:block;height:100%;width:0;border-radius:999px;transition:width 1.3s}.tr2 i.a,.pp2 .lg i.a{background:#b8b08a}.tr2 i.b,.pp2 .lg i.b{background:var(--g2)}.pp2 .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px}
+.cols{display:flex;align-items:flex-end;gap:10px;height:220px;padding-top:20px}.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.col i{display:block;width:70%;height:0;background:linear-gradient(var(--gold),var(--g2));border-radius:10px 10px 4px 4px;transition:height 1.2s}.col b{color:var(--g)}.col span{font-size:12.5px;color:var(--mut);margin-top:4px}
+.tboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.tb{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;transition:.3s}.tb:hover{border-color:var(--gold);transform:translateY(-4px)}
+.tb .fr{width:96px;height:96px;border-radius:50%;padding:4px;background:conic-gradient(from 200deg,#f6e39b,#c9a227,#8a6d12,#f6e39b,#c9a227)}.tb .fr img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #fff}.tb b{font-family:var(--fh);color:var(--g);margin-top:8px}
+.tbn{display:flex;gap:6px;margin-top:8px}.tbn i{font-style:normal;background:#f6f4ee;border-radius:10px;padding:4px 8px;font-size:12px}.tbn em{font-style:normal;font-weight:800;color:var(--g);margin-left:4px}
+.ymh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#0b4d1f,#1d6b34);color:#fff;border-radius:20px;padding:14px 18px;margin-bottom:16px}.ymh>div{flex:1}.ymh b{display:block;font-family:var(--fh);font-size:20px}.ymh small{color:#d9e6d4}.ymh small .mlk{color:var(--gl)}
+.ymb{background:#fff;color:#106ebe;font-weight:800;border-radius:12px;padding:6px 12px;font-size:14px;letter-spacing:.3px}
+@media(max-width:900px){.kxs{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.pr{grid-template-columns:1fr 1fr 44px}.pr span{grid-column:1/-1}}
 /* ticker */
 .tick{background:linear-gradient(180deg,#073615,#0b4d1f);padding:0 0 18px;border-bottom:3px solid var(--gold);overflow:hidden}
 .tnews{display:flex;align-items:center;gap:0;background:rgba(0,0,0,.18);border-bottom:1px solid rgba(241,220,143,.25)}
@@ -350,7 +372,7 @@ const PAGES=[
 ['videos','الفيديوهات','',['#0b2d1f','#0b4d1f','#1d6b34']]];
 const MB=()=>Object.fromEntries([...LEAD,...MEMBERS].map(m=>[m[0],m]));const mlink=id=>MB()[id]?`<a class="mlk" href="#m-${id}">${MB()[id][1]}</a>`:'';
 const vcard=v=>`<div class="vc ${v[0]=='en'?'en':''}"><p>${esc(v[1])}</p>${v[2]||(v[3]&&v[3].length)?`<div class="vf">${v[2]?`<cite>${esc(v[2])}</cite>`:''}${v[3]&&v[3].length?`<span>عن تدريب ${v[3].map(mlink).join(' و')}</span>`:''}</div>`:''}</div>`;
-const ALLV=()=>[...VOICES,...COURSES.flatMap(c=>(c.rv||[]).map(r=>['ar',r[1],r[0],c.by||[]]))];
+const ALLV=()=>[...COURSES.flatMap(c=>(c.rv||[]).map(r=>['ar',r[1],r[0],c.by||[]])),...VOICES];
 const ccard=c=>`<a class="cc" href="#c-${c.id}"><div class="ph">${cphoto(c)}<span class="tg">${esc(c.cat)}</span></div><div class="bd"><h3>${esc(c.t)}</h3><p>${c.s?esc(c.s.slice(0,110))+'…':'المختصر يُضاف.'}</p><div class="ft">${c.b.length} ${c.b.length>2?'كتيبات':'كتيب'} · ${c.ph.length?c.ph.length+' صور':'الصور تُضاف'} ←</div></div></a>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app=document.getElementById('app'),navEl=document.getElementById('nav');
@@ -364,6 +386,15 @@ return `<div class="next">${a?`<a href="#${a[0]}"><small>→ الباب السا
 const page=(id,small,title,sub,body)=>`<div class="view">${ban(id,small,title,sub)}<div class="body"><div class="wrap">${body}${nxt(id)}</div></div></div>`;
 const cphoto=c=>c.ph.length?`<img src="${IMG['c/'+c.ph[0]]}" alt="${esc(c.t)}" loading="lazy">`:`<span class="art">${esc(c.t.split(' ')[0])}</span>`;
 
+const STATS={trainees:null,hours:null,sat:null,trainers:null,prepost:null,byCourse:null,months:null};
+const PAL=['#0b4d1f','#c9a227','#2b7d41','#8a6d12','#5fa36f','#e3c766','#1f5f3a','#b8b08a'];
+const soon=t=>`<div class="soon2"><span>⏳</span><b>تُضاف قريبًا</b><small>${t}</small></div>`;
+const donut=(d,sm)=>{const tot=d.reduce((a,x)=>a+x[1],0);let acc=0;const r=60,C=2*Math.PI*r;
+return `<div class="dn${sm?' sm':''}"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="${r}" fill="none" stroke="#efece3" stroke-width="26"/>${d.map((x,i)=>{const l=x[1]/tot*C;const o=`<circle class="arc" cx="80" cy="80" r="${r}" fill="none" stroke="${PAL[i%PAL.length]}" stroke-width="26" stroke-dasharray="${l-2} ${C}" stroke-dashoffset="${-acc}" transform="rotate(-90 80 80)"><title>${esc(x[0])}: ${x[1]}</title></circle>`;acc+=l;return o}).join('')}<text x="80" y="78" text-anchor="middle" class="dt">${tot}</text><text x="80" y="98" text-anchor="middle" class="ds">الإجمالي</text></svg>
+<ul>${d.map((x,i)=>`<li><i style="background:${PAL[i%PAL.length]}"></i>${esc(x[0])}<b>${x[1]}</b><small>${Math.round(x[1]/tot*100)}%</small></li>`).join('')}</ul></div>`};
+const gauge=v=>{const a=v?Math.min(100,v):0;const L=Math.PI*80;return `<div class="gg"><svg viewBox="0 0 200 120"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#efece3" stroke-width="18" stroke-linecap="round"/><path class="garc" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#gg1)" stroke-width="18" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L}" data-off="${L*(1-a/100)}"/><defs><linearGradient id="gg1"><stop offset="0" stop-color="#c9a227"/><stop offset="1" stop-color="#0b4d1f"/></linearGradient></defs><text x="100" y="92" text-anchor="middle" class="dt">${v?v+'%':'—'}</text></svg>${v?'<small>متوسط رضا المتدربين عن الدورات</small>':'<small>تُضاف من استبانات الرضا</small>'}</div>`};
+const prepost=d=>`<div class="pp2">${d.map(r=>`<div class="pr"><span>${esc(r[0])}</span><div class="tr2"><i class="a" data-w="${r[1]}"></i></div><div class="tr2"><i class="b" data-w="${r[2]}"></i></div><b>+${r[2]-r[1]}</b></div>`).join('')}<div class="lg"><i class="a"></i>قبلي <i class="b"></i>بعدي</div></div>`;
+const months=d=>{const mx=Math.max(...d.map(x=>x[1]));return `<div class="cols">${d.map(x=>`<div class="col"><b>${x[1]}</b><i data-h="${x[1]/mx*100}"></i><span>${esc(x[0])}</span></div>`).join('')}</div>`};
 const TICK=()=>{const it=[];const mb=MB();
 COURSES.filter(c=>c.ph.length||c.by).forEach(c=>{const m=c.by&&mb[c.by[0]];it.push({h:'#c-'+c.id,tg:'دورة',t:c.t,s:m?'تقديم '+m[1]:c.cat,im:m?{k:'team',m}:{k:'c',c},r:!!m})});
 VIDEOS.forEach(v=>it.push({h:'#videos/'+v.id,tg:'لقاء',t:v.t,s:v.people.filter(p=>!/محاور/.test(p.r)).map(p=>p.n).join(' و'),im:{k:'v',v}}));
@@ -420,12 +451,25 @@ interview(){return page('interview','حوار العدد','التمكين يبد
 <h2 class="sec">لقاءات: قصص من الميدان… تثري وتلهم</h2>
 <p class="lead">سلسلة لقاءات مسجّلة مع معلمات من الميدان، يوم الخميس 3/12/2026.</p>
 <div class="sched">${STORIES.map(s=>`<div class="sl"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div><div class="acts"><a class="btn gold" href="#videos">▶ شاهد لقاءات «قصص من الميدان»</a></div>`)},
-stats(){const rows=[['الدورات والبرامج التدريبية',COURSES.length],['الكتيبات التفاعلية',NBOOKS],['أعضاء فريق اللجنة',TEAM_N],['مجتمعات التعلم المهنية',PLC.length],['المبادرات',INIT.length]];const mx=Math.max(...rows.map(r=>r[1]));
-return page('stats','حصاد التدريب بالأرقام','كل رقم يحكي قصة نمو','',`
-<div class="kpis"><div class="kpi"><b>${COURSES.length}</b><span>عدد الدورات</span></div><div class="kpi pend"><b>—</b><span>عدد المتدربين</span></div><div class="kpi pend"><b>—</b><span>الساعات التدريبية</span></div><div class="kpi pend"><b>—</b><span>نسبة الرضا</span></div></div>
-<p class="note">أعداد المتدربين والساعات ونسبة الرضا تُضاف من سجلات اللجنة؛ لم ترد في ملفات العدد.</p>
-<h2 class="sec">ما أنجزته اللجنة في هذا العدد</h2>
-<div class="chart">${rows.map(r=>`<div class="row"><span>${r[0]}</span><div class="tr"><i data-w="${r[1]/mx*100}"></i></div><b>${r[1]}</b></div>`).join('')}</div>`)},
+stats(){const cat={};COURSES.forEach(c=>cat[c.cat]=(cat[c.cat]||0)+1);const cats=Object.entries(cat).sort((a,b)=>b[1]-a[1]);
+const pc=COURSES.map(c=>[c.t,c.b.reduce((x,b)=>x+b[2],0)]).sort((a,b)=>b[1]-a[1]);const en=COURSES.reduce((a,c)=>a+c.b.filter(b=>/[A-Za-z]{4}/.test(b[0])&&!/^الورشة/.test(b[0])).length,0);
+const cad={};PLC.forEach(p=>cad[p[2]]=(cad[p[2]]||0)+1);const NV=ALLV().length;
+const tr={};const mb=MB();COURSES.forEach(c=>(c.by||[]).forEach(id=>{tr[id]=tr[id]||[0,0,0];tr[id][0]++}));VIDEOS.forEach(v=>v.people.forEach(p=>{if(p.img){tr[p.img]=tr[p.img]||[0,0,0];tr[p.img][1]++}}));ALLV().forEach(v=>(v[3]||[]).forEach(id=>{tr[id]=tr[id]||[0,0,0];tr[id][2]++}));
+const S=STATS;const kp=(n,l,ic,pend)=>`<div class="kx${pend?' pend':''}"><span class="ki">${ic}</span><b ${pend?'':`data-n="${n}"`}>${pend?'—':'0'}</b><span>${l}</span></div>`;
+return page('stats','حصاد التدريب بالأرقام','كل رقم يحكي قصة نمو','لوحة تفاعلية تلخّص ما أنجزته لجنة التدريب والتطوير المهني في هذا العدد.',`
+<div class="kxs">${kp(COURSES.length,'برنامجًا ودورة تدريبية','📚')}${kp(NBOOKS,'كتيبًا تفاعليًا','📘')}${kp(NPAGES,'صفحة محتوى تدريبي','📄')}${kp(TEAM_N,'عضوًا في فريق اللجنة','👥')}${kp(PLC.length,'مجتمعات تعلم مهنية','🤝')}${kp(VIDEOS.length,'لقاءات مصوّرة','🎬')}${kp(NV,'رأيًا للمتدربين','💬')}${kp(INIT.length,'مبادرات','✦')}
+${kp(S.trainees,'متدربًا ومتدربة','🎓',!S.trainees)}${kp(S.hours,'ساعة تدريبية','⏱',!S.hours)}${kp(S.sat,'% نسبة الرضا','★',!S.sat)}${kp(S.trainers,'مدربًا من داخل المدارس','🏅',!S.trainers)}</div>
+<div class="g2">
+<div class="chart"><h3>توزيع الدورات حسب المجال</h3>${donut(cats)}</div>
+<div class="chart"><h3>مجتمعات التعلم حسب الكادر</h3>${donut(Object.entries(cad))}<h3 style="margin-top:18px">لغة الكتيبات</h3>${donut([['بالعربية',NBOOKS-en],['بالإنجليزية',en]],1)}</div></div>
+<div class="chart"><h3>حجم المحتوى التدريبي لكل دورة <small>(عدد صفحات الكتيبات)</small></h3>${pc.map(r=>`<div class="row"><span>${esc(r[0])}</span><div class="tr"><i data-w="${r[1]/pc[0][1]*100}"></i></div><b>${r[1]}</b></div>`).join('')}</div>
+<div class="g2">
+<div class="chart"><h3>مقياس رضا المتدربين</h3>${gauge(S.sat)}</div>
+<div class="chart"><h3>أثر التدريب: قبل وبعد</h3>${S.prepost?prepost(S.prepost):soon('متوسط درجات المتدربين في الاختبار القبلي والبعدي')}</div></div>
+<div class="chart"><h3>المتدربون في كل دورة</h3>${S.byCourse?S.byCourse.map((r,_,a)=>`<div class="row"><span>${esc(r[0])}</span><div class="tr"><i data-w="${r[1]/Math.max(...a.map(x=>x[1]))*100}"></i></div><b>${r[1]}</b></div>`).join(''):soon('عدد الحضور في كل دورة')}</div>
+<div class="chart"><h3>الدورات على مدار العام</h3>${S.months?months(S.months):soon('عدد الدورات المنفذة في كل شهر')}</div>
+<h2 class="sec">لوحة المدربين</h2>
+<div class="tboard">${Object.entries(tr).filter(e=>mb[e[0]]).sort((a,b)=>(b[1][0]*3+b[1][1]*2+b[1][2])-(a[1][0]*3+a[1][1]*2+a[1][2])).map(([id,v])=>{const m=mb[id];return `<a class="tb" href="#m-${id}"><span class="fr"><img src="${IMG['team/'+m[0]]}" alt=""></span><b>${m[1]}</b><span class="tbn"><i><em>${v[0]}</em>دورات</i><i><em>${v[1]}</em>لقاءات</i><i><em>${v[2]}</em>آراء</i></span></a>`}).join('')}</div>`)},
 courses(){return page('courses','البرامج والدورات التدريبية','دورات تصنع الأثر','لكل دورة مختصر، وصور من التنفيذ، وكتيب تفاعلي يُفتح بالرابط أو بمسح الباركود.',`
 <div class="crs">${COURSES.map(ccard).join('')}</div>`)},
 course(id){const [cid,bid]=id.split('/');const c=COURSES.find(x=>x.id==cid);if(!c)return V.courses();const bi=Math.max(0,c.b.findIndex(b=>b[1]==bid));
@@ -459,7 +503,9 @@ practice(){return page('practice','ممارسة متميزة · استراتيج
 <h3>أثر يتجاوز المتعة</h3><p>يصوغ الطالب فرضية، يجرّبها، ويراجعها إن خالفت توقعه؛ فينمو التفكير الناقد وحل المشكلات والإبداع. ويتحوّل المعلم إلى مُيسّر للخبرة ينقل طلابه من «ماذا حدث؟» إلى «لماذا حدث؟».</p>
 <h3>كيف نضمن توظيفًا فعّالًا؟</h3><ul><li>حدّد الهدف التعليمي قبل اختيار الأداة، وليس العكس.</li><li>هيّئ الطلاب بسؤال أو فرضية قبل التجربة.</li><li>اجعل الجلسة قصيرة وموجّهة بمهمة محددة.</li><li>ناقش حدود النموذج وما يختلف فيه عن الواقع.</li><li>اختم بالتأمل: ماذا لاحظت؟ وماذا استنتجت؟</li></ul>
 <h3>خاتمة</h3><p>حين يعيش الطالب التجربة، تصبح المعرفة أكثر وضوحًا والتعلّم أكثر معنى؛ فالهدف ليس التقنية لذاتها، بل توظيفها بوعي لتقريب المفاهيم وإثارة الفضول وإعداد الطلاب لمواقف الحياة الواقعية.</p></article>`)},
-voices(){return page('voices','أصوات المتدربين','بكلماتهم… أثر التدريب','آراء المتدربين في الدورات والورش ومجتمعات التعلم.',`<div class="voices">${ALLV().map(vcard).join('')}</div>`)},
+voices(){const ym=COURSES.filter(c=>c.rv);return page('voices','أصوات المتدربين','بكلماتهم… أثر التدريب','آراء المتدربين في الدورات والورش ومجتمعات التعلم.',`
+${ym.map(c=>`<div class="ymh"><span class="ymb">Yammer</span><div><b>أصوات المتدربين على Yammer</b><small>دورة «${esc(c.t)}» · ${c.by?'تقديم '+c.by.map(mlink).join(' و'):''}</small></div><a class="btn alt sm" href="#c-${c.id}">صفحة الدورة ←</a></div><div class="voices">${c.rv.map(r=>vcard(['ar',r[1],r[0],c.by||[]])).join('')}</div>`).join('')}
+<h2 class="sec">آراء من الدورات والورش ومجتمعات التعلم</h2><div class="voices">${VOICES.map(vcard).join('')}</div>`)},
 initiatives(){return page('initiatives','مبادرات لجنة التدريب','مبادرات تصنع الانتماء','',`<div class="plc">${INIT.map((x,i)=>`<div class="card"><span class="kd">مبادرة ${i+1}</span><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`)},
 videos(){return page('videos','لقاءات «قصص من الميدان»','حكايات تُلهم من قلب الميدان','لقاءات مصوّرة مع معلمين ومعلمات من مدارس التربية الإسلامية، يشاركون تجاربهم وما تعلّموه.',`
 <div class="vplay"><video id="vmain" controls preload="metadata" playsinline></video></div>
@@ -500,7 +546,7 @@ function route(){const h=(location.hash.slice(1)||'home');let html;if(h.startsWi
 const hv=h.split('/');if(h.startsWith('c-'))html=V.course(h.slice(2));else if(h.startsWith('m-'))html=V.member(h.slice(2));else if(hv[0]=='videos'){html=V.videos();globalThis.PENDV=hv[1]||''}else html=(V[h]||V.home)();
 const go=()=>{app.innerHTML=html;scrollTo({top:0,behavior:'instant'});
 const cur=h.startsWith('c-')?'courses':h.startsWith('m-')?'team':(V[h.split('/')[0]]?h.split('/')[0]:'home');navEl.querySelectorAll('a').forEach(a=>{const on=a.dataset.p==cur;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})});
-requestAnimationFrame(()=>document.querySelectorAll('.tr i').forEach(i=>i.style.width=i.dataset.w+'%'));startShow();if(globalThis.PENDV!==undefined&&globalThis.PENDV!==null){VP.init(PENDV);PENDV=null}if(globalThis.PEND){const [c,bi]=PEND;PEND=null;RD.open(c,bi)}};
+requestAnimationFrame(()=>{document.querySelectorAll('.tr i,.tr2 i').forEach(i=>i.style.width=i.dataset.w+'%');document.querySelectorAll('.cols i').forEach(i=>i.style.height=i.dataset.h+'%');document.querySelectorAll('.garc').forEach(g=>g.style.strokeDashoffset=g.dataset.off);document.querySelectorAll('.kx b[data-n]').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1400));b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})});startShow();if(globalThis.PENDV!==undefined&&globalThis.PENDV!==null){VP.init(PENDV);PENDV=null}if(globalThis.PEND){const [c,bi]=PEND;PEND=null;RD.open(c,bi)}};
 document.startViewTransition?document.startViewTransition(go):go();}
 addEventListener('hashchange',route);route();
 document.getElementById('siteqr').innerHTML=qr(SITE_URL);
