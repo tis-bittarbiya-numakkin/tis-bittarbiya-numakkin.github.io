@@ -89,7 +89,7 @@ nav.main a:hover,nav.main a.on{background:rgba(255,255,255,.15);opacity:1}nav.ma
 </style>
 <header>
  <div class="hb"><a href="#home"><img class="lg" data-logo src="" alt="شعار مدارس التربية الإسلامية وشعار الستين عامًا"></a>
- <div class="t"><b>بالتربية نمكّن</b><span>مجلة لجنة التدريب والتطوير المهني · مدارس التربية الإسلامية</span></div></div>
+ <div class="t"><b>بالتربية نمكّن</b><span>مجلة لجنة التدريب والتطوير المهني · مدارس التربية الإسلامية</span></div><button class="lng" id="lng" onclick="setLang()" aria-label="تبديل اللغة">EN</button></div>
  <nav class="main" id="nav"></nav>
 </header>
 
@@ -134,7 +134,7 @@ footer p{margin:0;opacity:.85;font-size:14px}footer b{font-size:18px}
 @media(max-width:700px){footer .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}}
 </style>
 <footer><div class="wrap"><img class="lg" data-logo src="" alt="">
-<div><b>مجلة بالتربية نمكّن</b><p>تصدر عن لجنة التدريب والتطوير المهني · مدارس التربية الإسلامية · العام الدراسي 1447هـ</p><p style="margin-top:6px;color:var(--gl)">لنتقن فن الحياة · Develop to Empower • Empower to Inspire</p></div>
+<div><b>مجلة بالتربية نمكّن</b><p>تصدر عن لجنة التدريب والتطوير المهني · مدارس التربية الإسلامية · العام الدراسي 1447هـ</p><p style="margin-top:6px;color:var(--gl)">لنتقن فن الحياة · Develop to Empower • Empower to Inspire</p><p class="vis"><img src="https://hits.sh/tis-bittarbiya-numakkin.github.io.svg?label=%D8%B9%D8%AF%D8%AF%20%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA&color=c9a227&labelColor=0b4d1f" alt="عدد الزيارات" loading="lazy"></p></div>
 <div class="qrbox" id="siteqr" title="باركود الموقع"></div></div></footer>
 
 <style>
@@ -202,6 +202,15 @@ footer p{margin:0;opacity:.85;font-size:14px}footer b{font-size:18px}
 .pvo{columns:2;column-gap:7px}.pvo div{break-inside:avoid;background:#f4f0e2;border-radius:9px;padding:6px 8px;margin-bottom:6px;font-family:var(--fq);font-size:clamp(8px,.95vw,10.5px);line-height:1.55}.pvo div.en{direction:ltr;text-align:left;font-family:Tajawal}.pvo cite{display:block;font-style:normal;font-family:Tajawal;font-weight:700;color:#0b4d1f;font-size:clamp(7px,.8vw,9px);margin-top:2px}
 .pvid{display:grid;gap:8px}.pvid a{display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto 1fr;gap:0 8px;text-decoration:none;color:inherit;background:#f4f0e2;border-radius:10px;padding:5px}.pvid span{grid-row:1/3;position:relative;border-radius:7px;overflow:hidden;aspect-ratio:16/9}.pvid img{width:100%;height:100%;object-fit:cover}.pvid i{position:absolute;inset:0;margin:auto;width:24px;height:24px;border-radius:50%;background:rgba(11,77,31,.85);color:#fff;font-style:normal;font-size:10px;display:grid;place-items:center}.pvid b{font-family:var(--fh);color:#0b4d1f;font-size:clamp(9.5px,1.15vw,13px)}.pvid small{font-size:clamp(7.5px,.85vw,9.5px);color:#666}
 .pend2{margin:auto;text-align:center}.pend2 b{display:block;font-family:var(--fh);color:#0b4d1f;font-size:20px}.pend2 p{font-family:var(--fq)}
+/* v3 */
+.lng{margin-inline-start:auto;background:rgba(255,255,255,.14);border:1px solid rgba(241,220,143,.5);color:#f1dc8f;border-radius:999px;padding:4px 14px;font-weight:800;font-size:13px}
+body.en header,body.en .ban{direction:ltr}body.en .ban .pg{left:auto;right:22px}
+.badge{display:inline-block;margin-top:8px;background:linear-gradient(90deg,#c9a227,#f1dc8f);color:#2b2200;font-weight:800;font-size:13px;border-radius:999px;padding:3px 14px}
+.vis{margin-top:8px!important}.vis img{height:20px;display:inline-block}
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}.ai{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;text-align:center}.ai.cur{border:2px solid var(--gold)}
+.acv{aspect-ratio:1/1.35;border-radius:6px 14px 14px 6px;background:radial-gradient(circle at 75% 12%,rgba(241,220,143,.35),transparent 40%),linear-gradient(160deg,#0e5a25,#0b4d1f 55%,#073615);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:-6px 0 0 #c9a227 inset,0 12px 26px rgba(0,0,0,.2)}.ai:not(.cur) .acv{filter:grayscale(.6) opacity(.6)}.acv img{width:60%}.acv b{font-family:var(--fh);font-size:26px}.acv span{color:#f1dc8f;font-weight:700}.acv small{opacity:.8}
+#printbook{display:none}
+@media print{@page{size:A4;margin:0}body.printing>*:not(#printbook){display:none!important}body.printing #printbook{display:block}#printbook .pgx{position:relative;width:210mm;height:297mm;page-break-after:always;break-after:page;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}#printbook .pgx:last-child{page-break-after:auto}#printbook .ptx p,#printbook .pqa p{font-size:13px}#printbook .pcc p,#printbook .pteam b{font-size:10px}#printbook .phd{font-size:11px}}
 /* ticker */
 .tick{background:linear-gradient(180deg,#073615,#0b4d1f);padding:0 0 18px;border-bottom:3px solid var(--gold);overflow:hidden}
 .tnews{display:flex;align-items:center;gap:0;background:rgba(0,0,0,.18);border-bottom:1px solid rgba(241,220,143,.25)}
@@ -390,6 +399,14 @@ t:'صوتٌ من الميدان… يُلهم',sub:'حلقة بودكاست مع
 people:[{n:'أ. ليلى الحمال',r:'ضيفة الحلقة'}],qa:[]}];
 const STORIES=[['أ. ليلى الحمال','8:30 – 9:00'],['أ. هدى حسن','10:10 – 10:30'],['أ. ابتهال الشواربي','12:45 – 1:00'],['أ. عزاز السيد','1:15 – 1:30']];
 const WORKS=[['أدوات تفاعلية للحصة الافتراضية (ClassPoint وNearpod)',['george','ahlam']],['استراتيجيات التمايز (Differentiation Strategies)',['george']],['التغذية الراجعة الفعّالة (Effective Feedback)',['sahar']],['ثقافة التعليم في المملكة وفق رؤية 2030',['sara']]];
+const FORM_URL='';// رابط استبانة الرضا (Microsoft Forms) يُضاف هنا
+const UPCOMING=[];// [['اسم الدورة','التاريخ','المدرب','رابط التسجيل']]
+const ISSUES=[['العدد الثاني','1447هـ','current'],['العدد الأول','1446هـ','']];
+let LANG='ar';try{LANG=localStorage.getItem('lang')||'ar'}catch(e){}
+const EN_NAV={home:'Home',word:'Editorial',vision:'Vision & Mission',team:'Committee',interview:'Interview',stats:'By the Numbers',courses:'Programs',plc:'Learning Communities',practice:'Best Practice',voices:'Trainee Voices',initiatives:'Initiatives',videos:'Videos',events:'Upcoming',archive:'Archive',flip:'Print Edition 📖'};
+const EN_P={word:['Editorial','When we grow people, we empower their impact',''],vision:['Training & Professional Development Committee','Our Vision & Mission','From development to empowerment'],team:['Training Committee','Diverse expertise, one vision','Delivering quality training that makes an impact.'],interview:['Issue Interview','Empowerment starts with people','A conversation with Ms. Rola Kamela, Head of Academic Affairs & Development.'],stats:['Training harvest','Every number tells a story of growth','An interactive overview of what the committee achieved in this issue.'],courses:['Training programs','Courses that make an impact','Each course has a summary, photos and an interactive booklet you can open by link or QR.'],plc:['Professional Learning Communities','We learn together to grow together','Professional sessions for academic, leadership and administrative staff.'],practice:['Best Practice · Strategy of the Issue','Learning through simulation','From explaining concepts to living the experience.'],voices:['Trainee Voices','In their words… the impact of training','What trainees say about our courses, workshops and communities.'],initiatives:['Committee initiatives','Initiatives that build belonging',''],videos:['Stories from the Field','Inspiring stories from the field','Filmed conversations with teachers sharing their experience.'],events:['Training calendar','Upcoming courses & workshops','Dates of upcoming training with registration links.'],archive:['Magazine archive','All issues in one place','Every issue of «Bittarbiya Numakkin» under the same link.'],flip:['Interactive print edition','Browse the print magazine','Flip the pages like a printed magazine; built automatically from the site.']};
+const EN_C={standards:['Professional Standards 2026–2027','A specialised programme that helps teachers apply the professional standards in daily practice, developing planning, assessment and learning-management skills.'],hots:['Higher-Order Thinking Skills','An introductory course that develops analysis, evaluation, creativity and problem solving, enabling learners to think deeply and decide effectively.'],afl:['Assessment for Learning','Using assessment to support learning: gathering and analysing evidence of progress, giving effective feedback, and making learners partners in ongoing assessment.'],reallife:['Connecting Lessons to Real Life and Other Subjects','Designing meaningful learning that links lesson content to students’ daily lives and other subjects, boosting motivation, thinking and application.'],ecm:['Effective Classroom Management','Practical strategies for a positive, organised learning environment: classroom organisation, positive behaviour management, engagement and communication.'],content:['Curriculum Content Analysis','Analysing curricula scientifically — concepts, skills, values and objectives — to improve lesson planning and the assessment of learning outcomes.'],integ:['Integrated Curriculum','Linking subjects around one theme, issue or project so learners understand knowledge holistically and apply it in real-life situations.'],pbl:['Project-Based Learning','Planning, running and assessing learning projects, so students gain knowledge through inquiry, collaboration and solving real problems.'],portfolio:['Preparing a Teacher Portfolio','Building a professional portfolio that documents achievements and skills: collecting evidence, organising content and presenting it to reflect competence.'],market:['Linking Curricula to the Labour Market',''],accred:['Preparing for External Evaluation & School Accreditation','']};
+const EN=()=>LANG=='en';const CT=c=>EN()&&EN_C[c.id]?EN_C[c.id][0]:c.t;const CS=c=>EN()&&EN_C[c.id]&&EN_C[c.id][1]?EN_C[c.id][1]:c.s;
 const LEAD=[['rola','أ. رولا كاملة','رئيس الشؤون الأكاديمية والتطوير'],['ahlam','أ. أحلام حجاج','أخصائية التدريب والتطوير المهني']];
 const MEMBERS=[['najla','أ. نجلاء عطية','مشرفة لغة عربية'],['tareef','أ. طريف السراقبي','معلم لغة إنجليزية'],['shafaq','أ. شفق مخللاتي','معلمة لغة عربية'],['george','أ. جورج جبور','مشرف STEM'],
 ['heba','أ. هبه الغزاوي','معلمة لغة عربية'],['ahmed','أ. أحمد سليمان','معلم أحياء'],['amani','أ. أماني النداف','معلمة رياضيات'],['reda','أ. رضا الحليق','معلم اجتماعيات'],
@@ -410,21 +427,24 @@ const PAGES=[
 ['voices','أصوات المتدربين','12',['#0b4d1f','#24613a','#c9a227']],
 ['initiatives','المبادرات','',['#5a3a0a','#8a5a12','#c9a227']],
 ['videos','الفيديوهات','',['#0b2d1f','#0b4d1f','#1d6b34']],
+['events','التقويم التدريبي','',['#1d3a5a','#0b4d1f','#c9a227']],
+['archive','الأرشيف','',['#3b2a0a','#5a4a1a','#c9a227']],
 ['flip','المجلة الورقية 📖','',['#3b2a0a','#0b4d1f','#c9a227']]];
 const MB=()=>Object.fromEntries([...LEAD,...MEMBERS].map(m=>[m[0],m]));const mlink=id=>MB()[id]?`<a class="mlk" href="#m-${id}">${MB()[id][1]}</a>`:'';
 const vcard=v=>`<div class="vc ${v[0]=='en'?'en':''}"><p>${esc(v[1])}</p>${v[2]||(v[3]&&v[3].length)?`<div class="vf">${v[2]?`<cite>${esc(v[2])}</cite>`:''}${v[3]&&v[3].length?`<span>عن تدريب ${v[3].map(mlink).join(' و')}</span>`:''}</div>`:''}</div>`;
 const ALLV=()=>[...COURSES.flatMap(c=>(c.rv||[]).map(r=>['ar',r[1],r[0],c.by||[]])),...VOICES];
-const ccard=c=>`<a class="cc" href="#c-${c.id}"><div class="ph">${cphoto(c)}<span class="tg">${esc(c.cat)}</span></div><div class="bd"><h3>${esc(c.t)}</h3><p>${c.s?esc(c.s.slice(0,110))+'…':'المختصر يُضاف.'}</p><div class="ft">${c.b.length} ${c.b.length>2?'كتيبات':'كتيب'} · ${c.ph.length?c.ph.length+' صور':'الصور تُضاف'} ←</div></div></a>`;
+const ccard=c=>`<a class="cc" href="#c-${c.id}"><div class="ph">${cphoto(c)}<span class="tg">${esc(c.cat)}</span></div><div class="bd"><h3>${esc(CT(c))}</h3><p>${CS(c)?esc(CS(c).slice(0,110))+'…':(EN()?'Summary coming soon.':'المختصر يُضاف.')}</p><div class="ft">${c.b.length} ${c.b.length>2?'كتيبات':'كتيب'} · ${c.ph.length?c.ph.length+' صور':'الصور تُضاف'} ←</div></div></a>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app=document.getElementById('app'),navEl=document.getElementById('nav');
-navEl.innerHTML=PAGES.map(p=>`<a href="#${p[0]}" data-p="${p[0]}">${p[1]}</a>`).join('');
+const NAV=()=>{navEl.innerHTML=PAGES.map(p=>`<a href="#${p[0]}" data-p="${p[0]}">${EN()&&EN_NAV[p[0]]?EN_NAV[p[0]]:p[1]}</a>`).join('');document.body.classList.toggle('en',EN());const lb=document.getElementById('lng');if(lb)lb.textContent=EN()?'عربي':'EN'};NAV();
+globalThis.setLang=()=>{LANG=EN()?'ar':'en';try{localStorage.setItem('lang',LANG)}catch(e){}NAV();route()};
 const qr=(t)=>QRS[t]||'';
 const pageUrl=h=>SITE_URL+'#'+h;
 const ban=(id,small,title,sub)=>{const p=PAGES.find(x=>x[0]==id)||PAGES[0];const[a,b,c]=p[3];
 return `<section class="ban" style="--h1:${a};--h2:${b};--h3:${c}"><div class="wrap"><small>${small}</small><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div>${p[2]?`<span class="pg">${p[2].split('–')[0]}</span>`:''}</section>`};
 const nxt=id=>{const i=PAGES.findIndex(p=>p[0]==id),a=PAGES[i-1],b=PAGES[i+1];
 return `<div class="next">${a?`<a href="#${a[0]}"><small>→ الباب السابق</small><b>${a[1]}</b></a>`:'<span></span>'}${b?`<a href="#${b[0]}"><small>الباب التالي ←</small><b>${b[1]}</b></a>`:''}</div>`};
-const page=(id,small,title,sub,body)=>`<div class="view">${ban(id,small,title,sub)}<div class="body"><div class="wrap">${body}${nxt(id)}</div></div></div>`;
+const page=(id,small,title,sub,body)=>{if(EN()&&EN_P[id])[small,title,sub]=EN_P[id];return `<div class="view">${ban(id,small,title,sub)}<div class="body"><div class="wrap">${body}${nxt(id)}</div></div></div>`};
 const cphoto=c=>c.ph.length?`<img src="${IMG['c/'+c.ph[0]]}" alt="${esc(c.t)}" loading="lazy">`:`<span class="art">${esc(c.t.split(' ')[0])}</span>`;
 
 const FLIP={html(){const W=new DOMParser().parseFromString(V.word(),'text/html');const letter=[...W.querySelectorAll('.letter p')].map(x=>`<p>${x.innerHTML}</p>`).join('');
@@ -455,6 +475,7 @@ document.getElementById('fbf').onclick=()=>{const w=document.querySelector('.fbw
 this.pf=pf};
 if(globalThis.St)run();else{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js';sc.onload=run;document.head.appendChild(sc)}}};
 addEventListener('keydown',e=>{if(!FLIP.pf||!document.getElementById('book'))return;if(e.key=='ArrowLeft')FLIP.pf.flipPrev();if(e.key=='ArrowRight')FLIP.pf.flipNext()});
+globalThis.FLIPPRINT=()=>{let d=document.getElementById('printbook');if(!d){d=document.createElement('div');d.id='printbook';document.body.appendChild(d)}d.innerHTML=FLIP.html();document.body.classList.add('printing');const done=()=>{document.body.classList.remove('printing');d.innerHTML=''};addEventListener('afterprint',done,{once:true});setTimeout(()=>print(),300)};
 const STATS={trainees:null,hours:null,sat:null,trainers:null,prepost:null,byCourse:null,months:null};
 const PAL=['#0b4d1f','#c9a227','#2b7d41','#8a6d12','#5fa36f','#e3c766','#1f5f3a','#b8b08a'];
 const soon=t=>`<div class="soon2"><span>⏳</span><b>تُضاف قريبًا</b><small>${t}</small></div>`;
@@ -477,7 +498,7 @@ const V={
 home(){const secs=PAGES.slice(1);
 return `<div class="view"><section class="ban" style="padding:34px 0 40px"><div class="wrap hero"><div>
 <small>مجلة لجنة التدريب والتطوير المهني · العدد الثاني · العام الدراسي 1447هـ</small>
-<h1>بالتربية نمكّن<br><span style="color:var(--gl)">من التطوير إلى التمكين</span></h1>
+<h1>${EN()?'Bittarbiya Numakkin':'بالتربية نمكّن'}<br><span style="color:var(--gl)">${EN()?'From development to empowerment':'من التطوير إلى التمكين'}</span></h1>
 <p>نعمل على بناء بيئة تدريبية متكاملة ترتقي بالمعارف والمهارات، وتحوّل التعلم إلى أثر دائم يدعم جودة التعليم ويصنع تغييرًا مستدامًا.</p>
 <div class="acts"><a class="btn gold" href="#courses">تصفّح الدورات والكتيبات ←</a><a class="btn alt" href="#word">ابدأ القراءة</a><a class="btn alt" href="#flip">📖 تصفّح المجلة الورقية</a></div></div>
 <a class="cover" href="#word" aria-label="غلاف العدد الثاني"><span class="emb"><img class="clogo" src="${LOGO}" alt=""></span><div class="ct"><span>مجلة لجنة التدريب والتطوير المهني</span><b>بالتربية نمكّن</b><span>لنتقن فن الحياة</span></div><div class="iss"><span>العدد الثاني</span><span>1447هـ</span></div></a>
@@ -543,8 +564,8 @@ courses(){return page('courses','البرامج والدورات التدريب�
 <div class="crs">${COURSES.map(ccard).join('')}</div>`)},
 course(id){const [cid,bid]=id.split('/');const c=COURSES.find(x=>x.id==cid);if(!c)return V.courses();const bi=Math.max(0,c.b.findIndex(b=>b[1]==bid));
 globalThis.PEND=[c,bi];
-return `<div class="view">${ban('courses','البرامج والدورات التدريبية · '+esc(c.cat),esc(c.t),c.en?`<span dir="ltr">${esc(c.en)}</span>`:'')}<div class="body"><div class="wrap">
-<div class="card about"><h2 class="sec" style="margin:0 0 10px">عن الدورة</h2><p>${c.s?esc(c.s):'<span class="note">المختصر يُضاف.</span>'}</p>${c.by||c.byx?`<p class="by">تقديم: ${[...(c.by||[]).map(mlink),...(c.byx?[esc(c.byx)]:[])].join(' و')}</p>`:''}</div>
+return `<div class="view">${ban('courses',(EN()?'Training programs':'البرامج والدورات التدريبية · '+esc(c.cat)),esc(CT(c)),!EN()&&c.en?`<span dir="ltr">${esc(c.en)}</span>`:'')}<div class="body"><div class="wrap">
+<div class="card about"><h2 class="sec" style="margin:0 0 10px">عن الدورة</h2><p>${CS(c)?esc(CS(c)):'<span class="note">المختصر يُضاف.</span>'}</p>${FORM_URL?`<a class="btn gold sm" style="margin-top:12px" href="${FORM_URL}" target="_blank" rel="noopener">⭐ قيّم الدورة</a>`:''}${c.by||c.byx?`<p class="by">تقديم: ${[...(c.by||[]).map(mlink),...(c.byx?[esc(c.byx)]:[])].join(' و')}</p>`:''}</div>
 <h2 class="sec">الكتيب التفاعلي</h2>
 <div class="rview"><div class="reader" id="rd"><div class="rtop"><b id="rdt"></b><span id="rdn"></span></div>
 <div class="stage" id="rst"><button class="rarr nx" id="rnx" aria-label="الصفحة التالية">‹</button><img id="rimg" alt=""><button class="rarr pv" id="rpv" aria-label="الصفحة السابقة">›</button></div>
@@ -556,7 +577,7 @@ ${c.ph.length?`<h2 class="sec">من التنفيذ</h2><div class="gal">${c.ph.m
 ${c.rv?`<h2 class="sec">آراء المشاركين</h2><div class="voices">${c.rv.map(r=>vcard(['ar',r[1],r[0]])).join('')}</div>`:''}<div class="acts"><a class="btn alt" href="#courses">→ كل الدورات</a></div>${nxt('courses')}</div></div></div>`},
 member(id){const m=MB()[id];if(!m)return V.team();const cs=COURSES.filter(c=>(c.by||[]).includes(id));const vs=VIDEOS.filter(v=>v.people.some(p=>p.img==id));const vo=ALLV().filter(v=>(v[3]||[]).includes(id));const ws=WORKS.filter(w=>w[1].includes(id));
 return `<div class="view">${ban('team','فريق لجنة التدريب',esc(m[1]),esc(m[2]))}<div class="body"><div class="wrap">
-<div class="prof"><div class="fr"><img src="${IMG['team/'+m[0]]}" alt="${esc(m[1])}"></div><div><b>${esc(m[1])}</b><span>${esc(m[2])}</span><div class="kp"><i><em>${cs.length}</em>دورات</i>${ws.length?`<i><em>${ws.length}</em>ورش</i>`:''}<i><em>${vs.length}</em>لقاءات</i><i><em>${vo.length}</em>آراء</i></div></div></div>
+<div class="prof"><div class="fr"><img src="${IMG['team/'+m[0]]}" alt="${esc(m[1])}"></div><div><b>${esc(m[1])}</b><span>${esc(m[2])}</span>${cs.length+ws.length?`<div class="badge">🏅 مدرب في لجنة التدريب · ${(n=>n==1?'برنامج تدريبي واحد':n==2?'برنامجان تدريبيان':n+' برامج تدريبية')(cs.length+ws.length)}</div>`:''}<div class="kp"><i><em>${cs.length}</em>دورات</i>${ws.length?`<i><em>${ws.length}</em>ورش</i>`:''}<i><em>${vs.length}</em>لقاءات</i><i><em>${vo.length}</em>آراء</i></div></div></div>
 ${cs.length?`<h2 class="sec">الدورات التي قدّمها</h2><div class="crs">${cs.map(ccard).join('')}</div>`:''}${ws.length?`<h2 class="sec">ورش تدريبية أخرى</h2><div class="wsl">${ws.map(w=>`<div class="card"><span class="kd">ورشة</span><h3>${esc(w[0])}</h3>${w[1].length>1?`<p class="note">بالمشاركة مع ${w[1].filter(x=>x!=id).map(mlink).join(' و')}</p>`:''}</div>`).join('')}</div>`:''}${!cs.length&&!ws.length&&!vs.length?'<div class="card" style="text-align:center"><p class="note" style="font-size:16px;margin:0">عضو فاعل في لجنة التدريب والتطوير المهني؛ تُوثَّق مشاركاته التدريبية في الأعداد القادمة.</p></div>':''}
 ${vs.length?`<h2 class="sec">اللقاءات</h2><div class="vlist">${vs.map(v=>`<a class="vc2" href="#videos/${v.id}"><span class="th"><img src="media/${v.poster}" alt="" loading="lazy"><i>▶</i><em>${v.dur}</em></span><b>${esc(v.t)}</b><small>${esc(v.people.find(p=>p.img==id).r)}</small></a>`).join('')}</div>`:''}
 ${vo.length?`<h2 class="sec">قالوا عن تدريبه</h2><div class="voices">${vo.map(vcard).join('')}</div>`:''}
@@ -576,9 +597,11 @@ voices(){const ym=COURSES.filter(c=>c.rv);return page('voices','أصوات ال�
 ${ym.map(c=>`<div class="ymh"><span class="ymb">Yammer</span><div><b>أصوات المتدربين على Yammer</b><small>دورة «${esc(c.t)}» · ${c.by?'تقديم '+c.by.map(mlink).join(' و'):''}</small></div><a class="btn alt sm" href="#c-${c.id}">صفحة الدورة ←</a></div><div class="voices">${c.rv.map(r=>vcard(['ar',r[1],r[0],c.by||[]])).join('')}</div>`).join('')}
 <h2 class="sec">آراء من الدورات والورش ومجتمعات التعلم</h2><div class="voices">${VOICES.map(vcard).join('')}</div>`)},
 initiatives(){return page('initiatives','مبادرات لجنة التدريب','مبادرات تصنع الانتماء','',`<div class="plc">${INIT.map((x,i)=>`<div class="card"><span class="kd">مبادرة ${i+1}</span><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`)},
+events(){return page('events','التقويم التدريبي','الدورات والورش القادمة','مواعيد التدريب القادمة مع روابط التسجيل.',UPCOMING.length?`<div class="plc">${UPCOMING.map(u=>`<div class="card"><span class="kd">📅 ${esc(u[1])}</span><h3>${esc(u[0])}</h3>${u[2]?`<p class="note">تقديم: ${esc(u[2])}</p>`:''}${u[3]?`<a class="btn gold sm" href="${u[3]}" target="_blank" rel="noopener">سجّل الآن</a>`:''}</div>`).join('')}</div>`:`<div class="card soon"><div class="ic">📅</div><h3 style="color:var(--g)">تُعلن مواعيد الدورات القادمة قريبًا</h3><p class="note">تابعونا؛ ستظهر هنا كل دورة قادمة بتاريخها ومقدّمها ورابط التسجيل.</p></div>`)},
+archive(){return page('archive','أرشيف المجلة','كل الأعداد في مكان واحد','أعداد مجلة «بالتربية نمكّن» على الرابط نفسه.',`<div class="arch">${ISSUES.map(x=>`<div class="ai${x[2]?' cur':''}"><div class="acv"><img src="${LOGO}" alt=""><b>بالتربية نمكّن</b><span>${x[0]}</span><small>${x[1]}</small></div>${x[2]?`<div class="acts"><a class="btn gold sm" href="#home">تصفّح العدد</a><a class="btn alt sm" href="#flip">📖 النسخة الورقية</a></div>`:'<p class="note">يُضاف قريبًا</p>'}</div>`).join('')}</div>`)},
 flip(){globalThis.PENDF=1;return page('flip','النسخة الورقية التفاعلية','تصفّح المجلة الورقية','قلّب الصفحات كما في المجلة المطبوعة؛ تُبنى تلقائيًا من محتوى الموقع.',`
 <div class="fbwrap"><div id="book"></div></div>
-<div class="fbbar"><button class="btn alt sm" id="fbp">› السابقة</button><span id="fbn" class="note">1</span><button class="btn alt sm" id="fbx">التالية ‹</button><button class="btn sm" id="fbf">ملء الشاشة ⛶</button></div>
+<div class="fbbar"><button class="btn alt sm" id="fbp">› السابقة</button><span id="fbn" class="note">1</span><button class="btn alt sm" id="fbx">التالية ‹</button><button class="btn sm" id="fbf">ملء الشاشة ⛶</button><button class="btn gold sm" onclick="FLIPPRINT()">⬇ تحميل PDF / طباعة</button></div>
 <p class="note" style="text-align:center">اسحب طرف الصفحة أو استخدم الأسهم للتقليب · اضغط 📘 لفتح كتيب الدورة</p>`)},
 videos(){return page('videos','لقاءات «قصص من الميدان»','حكايات تُلهم من قلب الميدان','لقاءات مصوّرة مع معلمين ومعلمات من مدارس التربية الإسلامية، يشاركون تجاربهم وما تعلّموه.',`
 <div class="vplay"><video id="vmain" controls preload="metadata" playsinline></video></div>
