@@ -66,6 +66,13 @@ button{font:inherit;cursor:pointer}
 .pp img,.pp .pi{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--gold)}.pp .pi{display:grid;place-items:center;background:var(--g);color:var(--gl);font-family:var(--fh);font-weight:700;font-size:20px}
 .pp b{display:block;font-family:var(--fh);color:var(--g)}.pp small{color:var(--mut)}
 .vfacts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--mut)}.vfacts span{background:var(--g3);border-radius:999px;padding:4px 12px;font-size:14px}
+.vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.vc2{text-align:start;background:#fff;border:2px solid var(--line);border-radius:18px;padding:0;overflow:hidden;font:inherit;color:inherit;transition:.25s}
+.vc2:hover{transform:translateY(-4px);border-color:var(--gold)}.vc2.on{border-color:var(--gold);box-shadow:0 10px 24px rgba(201,162,39,.25)}
+.vc2 .th{position:relative;display:block;aspect-ratio:16/9;background:#000}.vc2 .th img{width:100%;height:100%;object-fit:cover}
+.vc2 .th i{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(11,77,31,.85);color:#fff;display:grid;place-items:center;font-style:normal;font-size:20px;border:2px solid var(--gl)}
+.vc2 .th em{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;font-style:normal;font-size:12.5px;border-radius:6px;padding:1px 8px}
+.vc2 b{display:block;padding:12px 16px 2px;font-family:var(--fh);color:var(--g);font-size:18px}.vc2 small{display:block;padding:0 16px 14px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -289,9 +296,15 @@ const QA=[
 ['كيف تسهمون في ترسيخ ثقافة التعلم المستمر لدى المعلمين والإداريين؟','نجعل التعلم رحلة يومية لا فعالية موسمية؛ بمسارات مرتبة تشمل التعلم المصغّر، والمجتمعات المهنية، والتوجيه الزملي، والتأمل الذاتي، ونربط التعلم باحتياجات الصف والإدارة، ونحتفي بالممارسات الملهمة.'],
 ['كيف تقودون التغيير داخل المدارس لضمان أثر مستدام؟','نقود التغيير بشراكة الجميع، ونبدأ من الإنسان ثم العملية فالأدوات: نحدد الهدف بوضوح، ونبني فرق العمل، ونتواصل بشفافية، ونقيس التقدم بخطوات صغيرة متتابعة، ونرسّخ ثقافة التجريب الآمن والتعلم من الدروس.'],
 ['ما رؤيتكم لمستقبل التطوير المهني في مدارس التربية الإسلامية؟','نطمح لمستقبل يكون فيه لكل معلم ومسؤول مسار نمو شخصي ومهني قائم على البيانات، مدعوم بتقنيات ذكية، ومترابط مع الأهداف التعليمية؛ مستقبل نُعلي فيه القيم ونبني مجتمعًا تعليميًا مبتكرًا يقود التغيير.']];
-const VIDEOS=[{file:'azaz_interview.mp4',poster:'azaz_poster.jpg',dur:'12 دقيقة',series:'قصص من الميدان… تثري وتلهم',
+const VIDEOS=[{id:'azaz',file:'azaz_interview.mp4',poster:'azaz_poster.jpg',dur:'12 دقيقة',series:'قصص من الميدان… تثري وتلهم',
 t:'خبرة تُروى… وأثر يبقى',sub:'لقاء مع أ. عزاز السيد ضمن سلسلة «قصص من الميدان»، يحاوره أ. أحمد سليمان وأ. رضا الحليق.',
-people:[{n:'أ. عزاز السيد',r:'ضيف اللقاء'},{n:'أ. أحمد سليمان',r:'محاور',img:'ahmed'},{n:'أ. رضا الحليق',r:'محاور',img:'reda'}],qa:[]}];
+people:[{n:'أ. عزاز السيد',r:'ضيف اللقاء'},{n:'أ. أحمد سليمان',r:'محاور',img:'ahmed'},{n:'أ. رضا الحليق',r:'محاور',img:'reda'}],qa:[]},
+{id:'ibtihal-huda',file:'ibtihal_huda.mp4',poster:'ibtihal_huda_poster.jpg',dur:'9 دقائق',series:'قصص من الميدان… تثري وتلهم',
+t:'تجربتان… ورؤية واحدة',sub:'لقاء مع أ. ابتهال الشواربي وأ. هدى حسن ضمن سلسلة «قصص من الميدان».',
+people:[{n:'أ. ابتهال الشواربي',r:'ضيفة اللقاء'},{n:'أ. هدى حسن',r:'ضيفة اللقاء'}],qa:[]},
+{id:'laila',file:'laila.mp4',poster:'laila_poster.jpg',dur:'دقيقة واحدة',series:'بودكاست قصص من الميدان',
+t:'صوتٌ من الميدان… يُلهم',sub:'حلقة بودكاست مع أ. ليلى الحمال ضمن سلسلة «قصص من الميدان».',
+people:[{n:'أ. ليلى الحمال',r:'ضيفة الحلقة'}],qa:[]}];
 const STORIES=[['أ. ليلى الحمال','8:30 – 9:00'],['أ. هدى حسن','10:10 – 10:30'],['أ. ابتهال الشواربي','12:45 – 1:00'],['أ. عزاز السيد','1:15 – 1:30']];
 const LEAD=[['rola','أ. رولا كاملة','رئيس الشؤون الأكاديمية والتطوير'],['ahlam','أ. أحلام حجاج','أخصائية التدريب والتطوير المهني']];
 const MEMBERS=[['najla','أ. نجلاء عطية','مشرفة لغة عربية'],['tareef','أ. طريف السراقبي','معلم لغة إنجليزية'],['shafaq','أ. شفق مخللاتي','معلمة لغة عربية'],['george','أ. جورج جبور','مشرف STEM'],
@@ -371,7 +384,7 @@ interview(){return page('interview','حوار العدد','التمكين يبد
 <div class="qa">${QA.map((q,i)=>`<div class="q"><h3><i>س${i+1}</i>${q[0]}</h3><p>${q[1]}</p></div>`).join('')}</div>
 <h2 class="sec">لقاءات: قصص من الميدان… تثري وتلهم</h2>
 <p class="lead">سلسلة لقاءات مسجّلة مع معلمات من الميدان، يوم الخميس 3/12/2026.</p>
-<div class="sched">${STORIES.map(s=>`<div class="sl"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div><div class="acts"><a class="btn gold" href="#videos">▶ شاهد لقاء أ. عزاز السيد</a></div>`)},
+<div class="sched">${STORIES.map(s=>`<div class="sl"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div><div class="acts"><a class="btn gold" href="#videos">▶ شاهد لقاءات «قصص من الميدان»</a></div>`)},
 stats(){const rows=[['الدورات والبرامج التدريبية',COURSES.length],['الكتيبات التفاعلية',NBOOKS],['أعضاء فريق اللجنة',TEAM_N],['مجتمعات التعلم المهنية',PLC.length],['المبادرات',INIT.length]];const mx=Math.max(...rows.map(r=>r[1]));
 return page('stats','حصاد التدريب بالأرقام','كل رقم يحكي قصة نمو','',`
 <div class="kpis"><div class="kpi"><b>${COURSES.length}</b><span>عدد الدورات</span></div><div class="kpi pend"><b>—</b><span>عدد المتدربين</span></div><div class="kpi pend"><b>—</b><span>الساعات التدريبية</span></div><div class="kpi pend"><b>—</b><span>نسبة الرضا</span></div></div>
@@ -406,12 +419,20 @@ practice(){return page('practice','ممارسة متميزة · استراتيج
 <h3>خاتمة</h3><p>حين يعيش الطالب التجربة، تصبح المعرفة أكثر وضوحًا والتعلّم أكثر معنى؛ فالهدف ليس التقنية لذاتها، بل توظيفها بوعي لتقريب المفاهيم وإثارة الفضول وإعداد الطلاب لمواقف الحياة الواقعية.</p></article>`)},
 voices(){return page('voices','أصوات المتدربين','بكلماتهم… أثر التدريب','آراء المتدربين في الدورات والورش ومجتمعات التعلم.',`<div class="voices">${VOICES.map(v=>`<div class="vc ${v[0]=='en'?'en':''}"><p>${esc(v[1])}</p></div>`).join('')}</div>`)},
 initiatives(){return page('initiatives','مبادرات لجنة التدريب','مبادرات تصنع الانتماء','',`<div class="plc">${INIT.map((x,i)=>`<div class="card"><span class="kd">مبادرة ${i+1}</span><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>`)},
-videos(){const v=VIDEOS[0];return page('videos','لقاءات «قصص من الميدان»',esc(v.t),esc(v.sub),`
-<div class="vplay"><video controls preload="metadata" playsinline poster="media/${v.poster}"><source src="media/${v.file}" type="video/mp4">متصفحك لا يدعم تشغيل الفيديو.</video></div>
-<div class="vmeta"><div class="who">${v.people.map(p=>`<div class="pp">${p.img?`<img src="${IMG['team/'+p.img]}" alt="">`:`<span class="pi">${esc(p.n.replace('أ. ','').slice(0,1))}</span>`}<div><b>${esc(p.n)}</b><small>${esc(p.r)}</small></div></div>`).join('')}</div>
-<div class="vfacts"><span>⏱ ${v.dur}</span><span>🎙 ${esc(v.series)}</span><a class="btn alt sm" href="media/${v.file}" download>تحميل الفيديو</a></div></div>
-${v.qa.length?`<h2 class="sec">أسئلة اللقاء وإجاباته</h2><div class="qa">${v.qa.map((q,i)=>`<div class="q"><h3><i>س${i+1}</i>${esc(q[0])}</h3><p>${esc(q[1])}</p></div>`).join('')}</div>`:''}`)}};
+videos(){return page('videos','لقاءات «قصص من الميدان»','حكايات تُلهم من قلب الميدان','لقاءات مصوّرة مع معلمين ومعلمات من مدارس التربية الإسلامية، يشاركون تجاربهم وما تعلّموه.',`
+<div class="vplay"><video id="vmain" controls preload="metadata" playsinline></video></div>
+<div class="vhead"><h2 class="sec" id="vt" style="margin:18px 0 4px"></h2><p class="lead" id="vsub" style="margin:0"></p></div>
+<div class="vmeta"><div class="who" id="vwho"></div><div class="vfacts" id="vfacts"></div></div>
+<div id="vqa"></div>
+<h2 class="sec">كل اللقاءات</h2><div class="vlist">${VIDEOS.map((v,k)=>`<button class="vc2" data-k="${k}"><span class="th"><img src="media/${v.poster}" alt="" loading="lazy"><i>▶</i><em>${v.dur}</em></span><b>${esc(v.t)}</b><small>${esc(v.people.filter(p=>!/محاور/.test(p.r)).map(p=>p.n).join(' و'))}</small></button>`).join('')}</div>`)}};
 
+const VP={show(k){const v=VIDEOS[k];if(!v)return;const $=x=>document.getElementById(x);const m=$('vmain');if(!m)return;
+m.poster='media/'+v.poster;m.src='media/'+v.file;$('vt').textContent=v.t;$('vsub').textContent=v.sub;
+$('vwho').innerHTML=v.people.map(p=>`<div class="pp">${p.img?`<img src="${IMG['team/'+p.img]}" alt="">`:`<span class="pi">${esc(p.n.replace('أ. ','').slice(0,1))}</span>`}<div><b>${esc(p.n)}</b><small>${esc(p.r)}</small></div></div>`).join('');
+$('vfacts').innerHTML=`<span>⏱ ${v.dur}</span><span>🎙 ${esc(v.series)}</span><a class="btn alt sm" href="media/${v.file}" download>تحميل الفيديو</a>`;
+$('vqa').innerHTML=v.qa.length?`<h2 class="sec">أسئلة اللقاء وإجاباته</h2><div class="qa">${v.qa.map((q,i)=>`<div class="q"><h3><i>س${i+1}</i>${esc(q[0])}</h3><p>${esc(q[1])}</p></div>`).join('')}</div>`:'';
+document.querySelectorAll('.vc2').forEach(b=>b.classList.toggle('on',+b.dataset.k==k));history.replaceState(null,'','#videos/'+v.id)},
+init(id){const k=Math.max(0,VIDEOS.findIndex(v=>v.id==id));document.querySelectorAll('.vc2').forEach(b=>b.onclick=()=>{this.show(+b.dataset.k);document.getElementById('vmain').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('vmain').play().catch(()=>{})});this.show(k)}};
 const RD={c:null,b:0,p:1,open(c,b){this.c=c;const parts=[...document.querySelectorAll('.part')];if(!parts.length)return;
 parts.forEach(el=>el.onclick=()=>{this.load(+el.dataset.k);history.replaceState(null,'','#c-'+c.id+'/'+c.b[+el.dataset.k][1]);document.getElementById('rd').scrollIntoView({behavior:'smooth',block:'start'})});
 const $=x=>document.getElementById(x);$('rnx').onclick=()=>this.go(1);$('rpv').onclick=()=>this.go(-1);$('rrg').oninput=e=>this.show(+e.target.value);
@@ -433,11 +454,11 @@ let SHOW=null;function startShow(){clearInterval(SHOW);const box=document.getEle
 const set=n=>{k=(n+all.length)%all.length;inf.classList.add('fade');setTimeout(()=>{inf.querySelector('b').textContent=all[k][1];inf.querySelector('span').textContent=all[k][2];inf.classList.remove('fade')},450);ims.forEach((im,i)=>{im.classList.toggle('on',i==k);if(i==k)im.loading='eager'});dots.forEach((d,i)=>d.classList.toggle('on',i==k))};
 dots.forEach((d,i)=>d.onclick=e=>{e.preventDefault();set(i);clearInterval(SHOW);SHOW=setInterval(()=>set(k+1),3500)});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)SHOW=setInterval(()=>set(k+1),3500)}
-function route(){const h=(location.hash.slice(1)||'home');let html;if(h.startsWith('c-')&&RD.c&&document.getElementById('rimg')&&h.slice(2).split('/')[0]==RD.c.id){const k=RD.c.b.findIndex(b=>b[1]==h.split('/')[1]);if(k>=0&&k!=RD.b)RD.load(k);return}
-if(h.startsWith('c-'))html=V.course(h.slice(2));else html=(V[h]||V.home)();
+function route(){const h=(location.hash.slice(1)||'home');let html;if(h.startsWith('videos/')&&document.getElementById('vmain')){const k=VIDEOS.findIndex(v=>v.id==h.split('/')[1]);if(k>=0)return}if(h.startsWith('c-')&&RD.c&&document.getElementById('rimg')&&h.slice(2).split('/')[0]==RD.c.id){const k=RD.c.b.findIndex(b=>b[1]==h.split('/')[1]);if(k>=0&&k!=RD.b)RD.load(k);return}
+const hv=h.split('/');if(h.startsWith('c-'))html=V.course(h.slice(2));else if(hv[0]=='videos'){html=V.videos();globalThis.PENDV=hv[1]||''}else html=(V[h]||V.home)();
 const go=()=>{app.innerHTML=html;scrollTo({top:0,behavior:'instant'});
-const cur=h.startsWith('c-')?'courses':(V[h]?h:'home');navEl.querySelectorAll('a').forEach(a=>{const on=a.dataset.p==cur;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})});
-requestAnimationFrame(()=>document.querySelectorAll('.tr i').forEach(i=>i.style.width=i.dataset.w+'%'));startShow();if(globalThis.PEND){const [c,bi]=PEND;PEND=null;RD.open(c,bi)}};
+const cur=h.startsWith('c-')?'courses':(V[h.split('/')[0]]?h.split('/')[0]:'home');navEl.querySelectorAll('a').forEach(a=>{const on=a.dataset.p==cur;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})});
+requestAnimationFrame(()=>document.querySelectorAll('.tr i').forEach(i=>i.style.width=i.dataset.w+'%'));startShow();if(globalThis.PENDV!==undefined&&globalThis.PENDV!==null){VP.init(PENDV);PENDV=null}if(globalThis.PEND){const [c,bi]=PEND;PEND=null;RD.open(c,bi)}};
 document.startViewTransition?document.startViewTransition(go):go();}
 addEventListener('hashchange',route);route();
 document.getElementById('siteqr').innerHTML=qr(SITE_URL);
