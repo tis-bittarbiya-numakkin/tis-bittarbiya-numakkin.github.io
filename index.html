@@ -420,13 +420,13 @@ pg(4,`<h2 class="ph2">فريق لجنة التدريب</h2><div class="pteam">${
 pg(5,`<h2 class="ph2">${esc(c.t)}</h2><p class="pby">تقديم: ${(c.by||[]).map(id=>MB()[id][1]).join(' و')}</p><div class="pph">${c.ph.slice(0,2).map(p=>`<img src="${IMG['c/'+p]}" alt="">`).join('')}</div><p class="psum">${esc(c.s)}</p>${(c.rv||[]).slice(0,2).map(r=>`<div class="prv">❝ ${esc(r[1].length>170?r[1].slice(0,170)+'…':r[1])}<cite>— ${esc(r[0])}</cite></div>`).join('')}`),
 `<div class="pgx hard fback" data-density="hard"><div class="pin"><img class="flogo sm" src="${LOGO}" alt=""><b>بالتربية نمكّن</b><span>امسح الباركود لتصفّح المجلة الإلكترونية كاملة</span><div class="fqr">${qr(SITE_URL||location.href.split('#')[0],3)}</div><small>tis-bittarbiya-numakkin.github.io</small></div></div>`].join('')},
 init(){const box=document.getElementById('book');if(!box)return;box.innerHTML=this.html();
-const run=()=>{const pf=new St.PageFlip(box,{width:460,height:650,size:'stretch',minWidth:280,maxWidth:620,minHeight:400,maxHeight:880,showCover:true,usePortrait:true,mobileScrollSupport:true,maxShadowOpacity:.5,flippingTime:900});
-pf.loadFromHTML(box.querySelectorAll('.pgx'));const n=document.getElementById('fbn'),tot=pf.getPageCount();const upd=()=>n.textContent=(pf.getCurrentPageIndex()+1)+' / '+tot;upd();pf.on('flip',upd);
-document.getElementById('fbp').onclick=()=>pf.flipPrev();document.getElementById('fbx').onclick=()=>pf.flipNext();
+const run=()=>{const pf=new St.PageFlip(box,{width:460,height:650,size:'stretch',minWidth:260,maxWidth:470,minHeight:370,maxHeight:665,startPage:5,showCover:true,usePortrait:true,mobileScrollSupport:true,maxShadowOpacity:.5,flippingTime:900});
+pf.loadFromHTML([...box.querySelectorAll('.pgx')].reverse());const n=document.getElementById('fbn'),tot=pf.getPageCount();const upd=()=>n.textContent=(tot-pf.getCurrentPageIndex())+' / '+tot;upd();pf.on('flip',upd);
+document.getElementById('fbp').onclick=()=>pf.flipNext();document.getElementById('fbx').onclick=()=>pf.flipPrev();
 document.getElementById('fbf').onclick=()=>{const w=document.querySelector('.fbwrap');try{document.fullscreenElement?document.exitFullscreen():w.requestFullscreen()}catch(e){}};
 this.pf=pf};
 if(globalThis.St)run();else{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js';sc.onload=run;document.head.appendChild(sc)}}};
-addEventListener('keydown',e=>{if(!FLIP.pf||!document.getElementById('book'))return;if(e.key=='ArrowLeft')FLIP.pf.flipNext();if(e.key=='ArrowRight')FLIP.pf.flipPrev()});
+addEventListener('keydown',e=>{if(!FLIP.pf||!document.getElementById('book'))return;if(e.key=='ArrowLeft')FLIP.pf.flipPrev();if(e.key=='ArrowRight')FLIP.pf.flipNext()});
 const STATS={trainees:null,hours:null,sat:null,trainers:null,prepost:null,byCourse:null,months:null};
 const PAL=['#0b4d1f','#c9a227','#2b7d41','#8a6d12','#5fa36f','#e3c766','#1f5f3a','#b8b08a'];
 const soon=t=>`<div class="soon2"><span>⏳</span><b>تُضاف قريبًا</b><small>${t}</small></div>`;
