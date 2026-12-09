@@ -163,7 +163,7 @@ footer p{margin:0;opacity:.85;font-size:14px}footer b{font-size:18px}
 /* flipbook */
 .fbwrap{display:flex;justify-content:center;padding:10px 0;background:radial-gradient(ellipse at center,#e9e4d4,transparent 70%)}
 .fbwrap:fullscreen{background:#2b2b25;align-items:center}
-#book{margin:auto}
+#book{margin:auto;transition:transform .7s ease}
 .pgx{background:#fffdf7;color:#1d2a22;overflow:hidden;box-shadow:inset 0 0 30px rgba(120,100,40,.08)}
 .pgx .pin{position:absolute;inset:0;padding:6% 7% 9%;display:flex;flex-direction:column;border:1px solid #e3dcc4;outline:1px solid rgba(201,162,39,.5);outline-offset:-10px}
 .phd{display:flex;justify-content:space-between;font-size:10px;color:#8a7a3e;border-bottom:1px solid #e3dcc4;padding-bottom:6px;margin-bottom:10px;font-weight:700}
@@ -451,7 +451,7 @@ out.push(`<div class="pgx hard fback" data-density="hard"><div class="pin"><img 
 return out.join('')},
 init(){const box=document.getElementById('book');if(!box)return;box.innerHTML=this.html();
 const run=()=>{const pf=new St.PageFlip(box,{width:460,height:650,size:'stretch',minWidth:260,maxWidth:470,minHeight:370,maxHeight:665,startPage:box.querySelectorAll('.pgx').length-1,showCover:true,usePortrait:true,mobileScrollSupport:true,maxShadowOpacity:.5,flippingTime:900});
-pf.loadFromHTML([...box.querySelectorAll('.pgx')].reverse());const n=document.getElementById('fbn'),tot=pf.getPageCount();const upd=()=>n.textContent=(tot-pf.getCurrentPageIndex())+' / '+tot;upd();pf.on('flip',upd);
+pf.loadFromHTML([...box.querySelectorAll('.pgx')].reverse());const n=document.getElementById('fbn'),tot=pf.getPageCount();const upd=()=>{const i=pf.getCurrentPageIndex();n.textContent=(tot-i)+' / '+tot;const portrait=pf.getOrientation&&pf.getOrientation()=='portrait';box.style.transform=portrait?'':(i==tot-1?'translateX(25%)':i==0?'translateX(-25%)':'')};upd();pf.on('flip',upd);
 document.getElementById('fbp').onclick=()=>pf.flipNext();document.getElementById('fbx').onclick=()=>pf.flipPrev();
 document.getElementById('fbf').onclick=()=>{const w=document.querySelector('.fbwrap');try{document.fullscreenElement?document.exitFullscreen():w.requestFullscreen()}catch(e){}};
 this.pf=pf};
