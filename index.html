@@ -138,6 +138,28 @@ footer p{margin:0;opacity:.85;font-size:14px}footer b{font-size:18px}
 <div class="qrbox" id="siteqr" title="باركود الموقع"></div></div></footer>
 
 <style>
+/* ticker */
+.tick{background:linear-gradient(180deg,#073615,#0b4d1f);padding:0 0 18px;border-bottom:3px solid var(--gold);overflow:hidden}
+.tnews{display:flex;align-items:center;gap:0;background:rgba(0,0,0,.18);border-bottom:1px solid rgba(241,220,143,.25)}
+.tnews>span{flex:none;background:var(--gold);color:#2b2200;font-weight:800;font-size:13.5px;padding:6px 16px;font-family:var(--fh)}
+.tnw{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tnw p{margin:0;white-space:nowrap;display:inline-block;color:var(--gl);font-size:14px;padding-inline-start:100%;animation:news 40s linear infinite}
+@keyframes news{to{transform:translateX(100%)}}
+.trk{overflow:hidden;padding:18px 0 4px;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.tin{display:flex;gap:16px;width:max-content;animation:tick 70s linear infinite}
+.trk:hover .tin,.trk:focus-within .tin,.tnews:hover p{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(50%)}}
+.tk{display:flex;gap:14px;align-items:center;width:340px;flex:none;background:rgba(255,255,255,.07);border:1px solid rgba(241,220,143,.28);border-radius:20px;padding:12px 16px 12px 12px;color:#fff;transition:.3s;backdrop-filter:blur(4px)}
+.tk:hover{background:rgba(255,255,255,.14);border-color:var(--gold);transform:translateY(-4px)}
+.ti{position:relative;flex:none;width:74px;height:74px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#f6e39b,#c9a227,#8a6d12,#f6e39b,#c9a227)}
+.ti img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #0b4d1f}
+.ti.sq{border-radius:16px}.ti.sq img{border-radius:13px;object-position:center}
+.ti i{position:absolute;inset:0;margin:auto;width:30px;height:30px;border-radius:50%;background:rgba(11,77,31,.85);display:grid;place-items:center;font-style:normal;font-size:12px;border:1px solid var(--gl)}
+.ti .tn{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#0b4d1f;color:var(--gl);font-family:var(--fh);font-weight:700;font-size:24px}
+.tx{min-width:0}.tx em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;color:#2b2200;background:var(--gl);border-radius:999px;padding:0 10px}
+.tx b{display:block;font-family:var(--fh);font-size:17px;line-height:1.35;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx small{display:block;color:#cfe0c9;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){.tin{animation:none;overflow-x:auto}.tnw p{animation:none;padding:0}}
 /* home */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:40px;align-items:center}
 .cover{position:relative;aspect-ratio:1/1.35;border-radius:8px 18px 18px 8px;padding:26px 22px;color:#fff;overflow:hidden;
@@ -342,6 +364,15 @@ return `<div class="next">${a?`<a href="#${a[0]}"><small>→ الباب السا
 const page=(id,small,title,sub,body)=>`<div class="view">${ban(id,small,title,sub)}<div class="body"><div class="wrap">${body}${nxt(id)}</div></div></div>`;
 const cphoto=c=>c.ph.length?`<img src="${IMG['c/'+c.ph[0]]}" alt="${esc(c.t)}" loading="lazy">`:`<span class="art">${esc(c.t.split(' ')[0])}</span>`;
 
+const TICK=()=>{const it=[];const mb=MB();
+COURSES.filter(c=>c.ph.length||c.by).forEach(c=>{const m=c.by&&mb[c.by[0]];it.push({h:'#c-'+c.id,tg:'دورة',t:c.t,s:m?'تقديم '+m[1]:c.cat,im:m?{k:'team',m}:{k:'c',c},r:!!m})});
+VIDEOS.forEach(v=>it.push({h:'#videos/'+v.id,tg:'لقاء',t:v.t,s:v.people.filter(p=>!/محاور/.test(p.r)).map(p=>p.n).join(' و'),im:{k:'v',v}}));
+it.push({h:'#courses',tg:'بالأرقام',t:NBOOKS+' كتيبًا تفاعليًا',s:NPAGES+' صفحة من المحتوى التدريبي',n:NBOOKS},{h:'#plc',tg:'مجتمعات التعلم',t:PLC.length+' مجتمعات تعلم مهنية',s:'للكوادر الأكاديمية والقيادية والإدارية',n:PLC.length},{h:'#practice',tg:'ممارسة متميزة',t:'التعلّم من خلال المحاكاة',s:'استراتيجية العدد',n:'✦'});
+INIT.forEach(x=>it.push({h:'#initiatives',tg:'مبادرة',t:x[0],s:'من مبادرات لجنة التدريب',n:'★'}));
+const ord=[];const a=it.filter(x=>x.tg=='دورة'),b=it.filter(x=>x.tg!='دورة');while(a.length||b.length){if(a.length)ord.push(a.shift());if(b.length)ord.push(b.shift())}
+const one=x=>{let img;if(x.im&&x.im.k=='team'){const m=x.im.m;img=`<img src="${IMG['team/'+m[0]]}" alt="">`}else if(x.im&&x.im.k=='c'){const c=x.im.c;img=`<img src="${IMG['c/'+c.ph[0]]}" alt="">`}else if(x.im&&x.im.k=='v'){img=`<img src="media/${x.im.v.poster}" alt="">`}else img=`<span class="tn">${x.n}</span>`;
+return `<a class="tk" href="${x.h}"><span class="ti${x.im&&x.im.k!='team'?' sq':''}">${img}${x.im&&x.im.k=='v'?'<i>▶</i>':''}</span><span class="tx"><em>${x.tg}</em><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></a>`};
+const html=ord.map(one).join('');return `<section class="tick" aria-label="أبرز محتوى العدد"><div class="tnews"><span>جديد العدد</span><div class="tnw"><p>${VIDEOS.map(v=>'▸ لقاء «'+esc(v.t)+'»').concat(['▸ صفحات أعضاء اللجنة: دورات كل مدرب ولقاءاته','▸ '+NBOOKS+' كتيبًا تفاعليًا بباركود لكل جزء']).join(' &nbsp; ')}</p></div></div><div class="trk"><div class="tin">${html}${html.replace(/class="tk"/g,'class="tk" aria-hidden="true" tabindex="-1"')}</div></div></section>`};
 const V={
 home(){const secs=PAGES.slice(1);
 return `<div class="view"><section class="ban" style="padding:56px 0 70px"><div class="wrap hero"><div>
@@ -350,7 +381,7 @@ return `<div class="view"><section class="ban" style="padding:56px 0 70px"><div 
 <p>نعمل على بناء بيئة تدريبية متكاملة ترتقي بالمعارف والمهارات، وتحوّل التعلم إلى أثر دائم يدعم جودة التعليم ويصنع تغييرًا مستدامًا.</p>
 <div class="acts"><a class="btn gold" href="#courses">تصفّح الدورات والكتيبات ←</a><a class="btn alt" href="#word">ابدأ القراءة</a></div></div>
 <a class="cover" href="#word" aria-label="غلاف العدد الثاني"><span class="emb"><img class="clogo" src="${LOGO}" alt=""></span><div class="ct"><span>مجلة لجنة التدريب والتطوير المهني</span><b>بالتربية نمكّن</b><span>لنتقن فن الحياة</span></div><div class="iss"><span>العدد الثاني</span><span>1447هـ</span></div></a>
-</div></section>
+</div></section>${TICK()}
 <div class="body"><div class="wrap">
 <h2 class="sec">رؤية مدارس التربية الإسلامية ورسالتها</h2>
 <section class="vm"><div class="vmc"><i>◎</i><h3>الرؤية</h3><p>${SCHOOL.vision}</p></div><div class="vmc"><i>✦</i><h3>الرسالة</h3><p>${SCHOOL.mission}</p></div></section>
